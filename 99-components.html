@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排版组件样例 · 纬地教程资料库</title>
+<meta name="description" content="写文章时可以照抄的排版组件：标题、列表、表格、提示块、代码、图片图注、折叠块。正式发布后可删除本页。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="back" href="index.html">← 返回目录</a>
+    <h1>排版组件样例</h1>
+    <p class="meta">参考页 <span class="sep">·</span>写文章时照抄即可</p>
+  </header>
+
+  <main class="article">
+
+    <nav class="toc" aria-label="本篇目录" hidden></nav>
+
+    <div class="tip">
+      <strong>这一页不用发布</strong>
+      这是给你自己看的"零件库"。写正文时，把下面需要的段落整段复制到你的文章里，改文字就行。看网页效果 → 在仓库里点这个文件名 → 点右上角铅笔图标 → 就能看到对应的 HTML 写法。
+    </div>
+
+    <h2 id="h">一、标题层级</h2>
+    <p>一篇文章只有一个 <code>h1</code>（就是页面最上面的大标题），小节用 <code>h2</code>，小节里再分用 <code>h3</code>。不要跳级，也不要用加粗文字冒充标题——模型按标题层级拆分内容，层级乱了它就找不准段落。</p>
+
+    <h3 id="h3">这是 h3 小节标题</h3>
+    <p>h3 下面是正文。</p>
+
+    <h2 id="text">二、段落与强调</h2>
+    <p>普通段落。需要让人一眼看到的词用 <strong>加粗</strong>；次要说明用 <em>弱化颜色</em>；界面上的按钮或菜单名用 <code>项目 → 新建</code> 这种行内代码；键盘按键用 <kbd>Ctrl</kbd>+<kbd>S</kbd>。</p>
+
+    <h2 id="list">三、列表</h2>
+    <p>并列的要点用无序列表：</p>
+    <ul>
+      <li>要点一</li>
+      <li>要点二
+        <ul>
+          <li>子要点（缩进一层）</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p>有先后顺序的操作步骤用有序列表：</p>
+    <ol>
+      <li><strong>第一步：</strong>打开……</li>
+      <li><strong>第二步：</strong>选择……</li>
+      <li><strong>第三步：</strong>确认……</li>
+    </ol>
+
+    <h2 id="table">四、表格</h2>
+    <p>参数、对照关系一律用表格，并且必须写成 HTML 表格——不要用截图。外层套一个 <code>div class="table-wrap"</code>，手机上宽表格就能横向滑动。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>参数</th><th>取值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>示例参数 A</td><td>10</td><td>什么情况下填这个值</td></tr>
+          <tr><td>示例参数 B</td><td>20</td><td>什么情况下填那个值</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="block">五、提示块</h2>
+    <p>蓝色块放"补充说明"，黄色块放"注意 / 会出错的地方"：</p>
+
+    <p class="tip"><strong>提示</strong>这是补充说明，不影响主流程，但知道会更省事。</p>
+    <p class="warn"><strong>注意</strong>这是会出事的地方，写清后果和正确做法。</p>
+
+    <h2 id="code">六、代码 / 参数原文</h2>
+    <p>需要逐字抄的内容（坐标文件、命令、模板）用代码块，保证空格和换行不丢：</p>
+
+    <pre><code>K0+000, 123456.789, 2345678.901
+K0+020, 123478.123, 2345690.456</code></pre>
+
+    <h2 id="img">七、图片与图注</h2>
+    <p>图片只是辅助。<strong>图片里的文字，模型读不到</strong>，所以每张图都要有 <code>alt</code> 和 <code>figcaption</code>，并且正文里用文字把图上的关键信息再说一遍。写法如下（把文件名换成你自己的，图片放 <code>images/</code> 文件夹）：</p>
+
+    <pre><code>&lt;figure&gt;
+  &lt;img src="images/01-dialog.png" alt="新建项目对话框，红框处填项目名称"&gt;
+  &lt;figcaption&gt;图 1：新建项目对话框，红框处填项目名称&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+    <!-- 有真实图片后，把上面那行说明删掉，换成这种结构：
+    <figure>
+      <img src="images/01-dialog.png" alt="新建项目对话框，红框处填项目名称">
+      <figcaption>图 1：新建项目对话框，红框处填项目名称</figcaption>
+    </figure>
+    -->
+
+    <h2 id="fold">八、可折叠内容</h2>
+    <p>长代码、附录、不常看的内容可以折叠，正文更清爽：</p>
+
+    <details>
+      <summary>点开看完整参数表</summary>
+      <p>折叠里的内容照样能被读到，只是默认不占地方。</p>
+    </details>
+
+    <h2 id="quote">九、引用与分隔线</h2>
+    <blockquote>
+      <p>引用规范原文、软件提示信息原文时用引用块，并注明出处。</p>
+    </blockquote>
+    <hr>
+
+    <h2 id="rule">十、写给 AI 读的三条硬规则</h2>
+    <ol>
+      <li><strong>正文是文字。</strong>截图、扫描件、图片里的表格，模型只能看到"这里有一张图"，看不到里面的字。</li>
+      <li><strong>一个主题一个页面。</strong>标题写清楚，别把十个功能塞进一页三万字。</li>
+      <li><strong>标题层级规矩。</strong>一篇一个 h1，小节 h2，细分 h3；不要用加粗当标题。</li>
+    </ol>
+
+    <nav class="pager">
+      <a class="prev" href="01-xinjian.html">← 第01篇 新建项目</a>
+      <a class="next" href="index.html">目录</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-foot">
+    <p>纬地教程资料库 · 参考页，正式发布后可删除</p>
+  </footer>
+
+</div>
+<script src="article.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纬地教程资料库</title>
+<meta name="description" content="纬地（HintCAD）道路设计软件的操作教程与笔记。纯静态 HTML，公开可读，无需登录，正文均为文字，可直接被浏览器、大模型或智能体抓取。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <h1>纬地教程资料库</h1>
+    <p class="sub">纬地（HintCAD）道路设计的操作教程与笔记。全部为纯文字页面，公开访问，无需登录。</p>
+  </header>
+
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="输入关键词筛选，例如：主线 / 纵断面 / 土方" autocomplete="off" aria-label="按关键词筛选文章">
+    <p class="hint">
+      当前显示 <span id="count">2</span> 篇
+      <span class="sep">·</span>
+      机器可读入口：<a href="llms.txt">llms.txt</a>
+      <span class="sep">·</span>
+      <a href="sitemap.xml">sitemap.xml</a>
+    </p>
+  </div>
+
+  <!-- 加新文章：复制下面一整行 <li>，改 href、编号、标题、关键词即可 -->
+  <ul class="doc-list" id="list">
+    <li data-key="新建项目 项目 地形图 桩号 项目设置 入门">
+      <a href="01-xinjian.html">
+        <span class="num">01</span>
+        <span class="t">第01篇 新建项目</span>
+        <span class="d">示例</span>
+      </a>
+    </li>
+    <li data-key="CAD AutoCAD 图层 字体 标注 快捷键 视图 比例 图框 打印 制图习惯 绘图技巧 施工图">
+      <a href="02-cad-jiqiao.html">
+        <span class="num">02</span>
+        <span class="t">第02篇 CAD 操作技巧：初学者实用技巧大全</span>
+        <span class="d">AutoCAD</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="empty" id="empty" hidden>没有匹配的文章，换个关键词试试。</p>
+
+  <footer class="site-foot">
+    <p>纬地教程资料库 · 最近更新 <time datetime="2026-12-02">2026-12-02</time></p>
+    <p>本站为纯静态页面，托管于 GitHub Pages，无登录、无广告、无脚本埋点。</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#list > li'));
+  var empty = document.getElementById('empty');
+  var count = document.getElementById('count');
+  if (!input || !items.length) return;
+
+  function apply() {
+    var key = input.value.trim().toLowerCase();
+    var shown = 0;
+
+    items.forEach(function (li) {
+      var text = ((li.getAttribute('data-key') || '') + ' ' + (li.textContent || '')).toLowerCase();
+      var hit = !key || text.indexOf(key) > -1;
+      li.hidden = !hit;
+      if (hit) shown++;
+    });
+
+    empty.hidden = shown > 0;
+    count.textContent = shown;
+  }
+
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

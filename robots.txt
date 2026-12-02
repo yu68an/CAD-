@@ -1,0 +1,5 @@
+# 允许所有爬虫与智能体抓取（本站为公开教程资料）
+User-agent: *
+Allow: /
+
+Sitemap: https://yu68an.github.io/CAD-_-/sitemap.xml
