@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yu68an.github.io/CAD-_-/sitemap.xml
+Sitemap: https://yu68an.github.io/CAD-/sitemap.xml
